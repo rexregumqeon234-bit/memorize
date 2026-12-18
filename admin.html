@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — memorize</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #ff5d5d, #ff8c42 50%, #ffc53d);
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+    color: #2b1b1b;
+  }
+  .wrap { max-width: 620px; margin: 0 auto; }
+  .card {
+    background: rgba(255,255,255,.94);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 10px 40px rgba(120,40,40,.22);
+    margin-bottom: 16px;
+  }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  h2 { font-size: 16px; margin-bottom: 12px; }
+  .desc { font-size: 13px; color: #7a5555; line-height: 1.6; }
+  .hidden { display: none !important; }
+
+  input[type="password"], input[type="text"] {
+    width: 100%;
+    font-family: inherit; font-size: 16px;
+    border: 2px solid #e8c9c9; border-radius: 12px;
+    padding: 13px 15px; outline: none; background: #fff;
+  }
+  input:focus { border-color: #e63946; }
+
+  .btn {
+    display: block; width: 100%;
+    border: none; cursor: pointer; font-family: inherit; font-weight: 600;
+    border-radius: 12px; padding: 13px 16px; font-size: 14px;
+    margin-top: 10px; transition: transform .15s ease, opacity .15s ease;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-red { background: #d90429; color: #fff; }
+  .btn-dark { background: #2b1b1b; color: #fff; }
+  .btn-outline { background: #fff; color: #d90429; border: 2px solid #d90429; }
+  .btn:disabled { opacity: .5; cursor: wait; }
+
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat {
+    background: #fff5f0; border: 1px solid #ffd9c7; border-radius: 14px;
+    padding: 14px; text-align: center;
+  }
+  .stat .n { font-size: 28px; font-weight: 800; color: #e63946; }
+  .stat .l { font-size: 12px; color: #7a5555; margin-top: 2px; }
+
+  .danger { border: 2px solid #f5c2c2; }
+  .danger h2 { color: #d90429; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+  .row .info { flex: 1; }
+  .row .info b { font-size: 14px; display: block; }
+  .row .info span { font-size: 12px; color: #7a5555; }
+  .row .btn { width: auto; margin-top: 0; padding: 10px 14px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(80px);
+    background: #2b1b1b; color: #fff; padding: 12px 20px; border-radius: 999px;
+    font-size: 14px; z-index: 200; transition: transform .3s ease; max-width: 90vw; text-align: center;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .head { display: flex; align-items: center; justify-content: space-between; }
+  .logout { background: none; border: none; color: #fff; text-decoration: underline; cursor: pointer; font-family: inherit; font-size: 13px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- LOGIN -->
+    <div class="card hidden" id="loginCard" style="text-align:center;">
+      <div style="font-size:42px;">🔐</div>
+      <h1 style="margin-top:6px;">Admin — memorize</h1>
+      <p class="desc" style="margin-bottom:14px;">Masukkan PIN admin untuk masuk.</p>
+      <input type="password" id="pin" placeholder="PIN admin" autocomplete="off" />
+      <button class="btn btn-red" onclick="login()">Masuk</button>
+    </div>
+
+    <!-- PANEL -->
+    <div id="panel" class="hidden">
+      <div class="head" style="margin-bottom:16px;">
+        <h1 style="color:#fff;">📊 Admin Panel</h1>
+        <button class="logout" onclick="logout()">Keluar</button>
+      </div>
+
+      <div class="card">
+        <h2>Statistik data</h2>
+        <div class="stats">
+          <div class="stat"><div class="n" id="n-messages">…</div><div class="l">Pesan</div></div>
+          <div class="stat"><div class="n" id="n-votes">…</div><div class="l">Vote liburan</div></div>
+          <div class="stat"><div class="n" id="n-photos">…</div><div class="l">Foto upload</div></div>
+          <div class="stat"><div class="n" id="n-users">…</div><div class="l">Kode dibuat</div></div>
+        </div>
+        <button class="btn btn-dark" onclick="refresh()">🔄 Muat ulang angka</button>
+      </div>
+
+      <div class="card">
+        <h2>📥 Unduh data</h2>
+        <p class="desc">Data diunduh sebagai file <b>JSON</b> (bisa dibuka di Notepad / diubah ke Excel).</p>
+        <button class="btn btn-dark" onclick="downloadData()">📄 Unduh pesan + vote + kode</button>
+        <button class="btn btn-dark" onclick="downloadPhotos()">🖼️ Unduh foto (file besar)</button>
+      </div>
+
+      <div class="card danger">
+        <h2>🗑️ Hapus data (hati-hati!)</h2>
+        <p class="desc">Menghapus data TIDAK bisa dibatalkan. Unduh dulu kalau masih mau disimpan.</p>
+
+        <div class="row">
+          <div class="info"><b>Hapus semua pesan</b><span>koleksi messages</span></div>
+          <button class="btn btn-outline" onclick="clearCol('messages')">Hapus</button>
+        </div>
+        <div class="row">
+          <div class="info"><b>Hapus semua vote</b><span>koleksi votes</span></div>
+          <button class="btn btn-outline" onclick="clearCol('votes')">Hapus</button>
+        </div>
+        <div class="row">
+          <div class="info"><b>Hapus semua foto</b><span>koleksi photos (upload-an)</span></div>
+          <button class="btn btn-outline" onclick="clearCol('photos')">Hapus</button>
+        </div>
+        <div class="row">
+          <div class="info"><b>Hapus kode pribadi</b><span>koleksi users (teman harus buat kode ulang)</span></div>
+          <button class="btn btn-outline" onclick="clearCol('users')">Hapus</button>
+        </div>
+
+        <button class="btn btn-red" onclick="clearAll()">💥 Hapus SEMUA data</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script>
+  // ===== GANTI PIN ADMIN DI SINI (rahasia, jangan dibagikan) =====
+  const ADMIN_PIN = "Najib956195";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDyqfseC0aview6yrdtvaB9d5wDW9dI0wI",
+    authDomain: "sebelum-graduate.firebaseapp.com",
+    projectId: "sebelum-graduate",
+    storageBucket: "sebelum-graduate.firebasestorage.app",
+    messagingSenderId: "945861684057",
+    appId: "1:945861684057:web:871d3fd712f2e380e43a48",
+    measurementId: "G-7Z0P6S361X"
+  };
+
+  let db = null;
+
+  function init() {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+  }
+
+  function toast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._t);
+    t._t = setTimeout(() => t.classList.remove("show"), 3000);
+  }
+
+  function login() {
+    const pin = document.getElementById("pin").value.trim();
+    if (pin === ADMIN_PIN) {
+      localStorage.setItem("admin_auth", "1");
+      showPanel();
+      toast("Selamat datang, admin 👋");
+    } else {
+      toast("❌ PIN salah");
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem("admin_auth");
+    document.getElementById("panel").classList.add("hidden");
+    document.getElementById("loginCard").classList.remove("hidden");
+    document.getElementById("pin").value = "";
+  }
+
+  function showPanel() {
+    document.getElementById("loginCard").classList.add("hidden");
+    document.getElementById("panel").classList.remove("hidden");
+    refresh();
+  }
+
+  async function count(col) {
+    const snap = await db.collection(col).get();
+    return snap.size;
+  }
+
+  async function refresh() {
+    if (!db) return;
+    try {
+      const [m, v, p, u] = await Promise.all([
+        count("messages"), count("votes"), count("photos"), count("users")
+      ]);
+      document.getElementById("n-messages").textContent = m;
+      document.getElementById("n-votes").textContent = v;
+      document.getElementById("n-photos").textContent = p;
+      document.getElementById("n-users").textContent = u;
+    } catch (e) {
+      console.error(e);
+      toast("Gagal memuat angka");
+    }
+  }
+
+  async function fetchAll(cols) {
+    const data = {};
+    for (const c of cols) {
+      const snap = await db.collection(c).get();
+      data[c] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    }
+    return data;
+  }
+
+  function saveJson(obj, filename) {
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function downloadData() {
+    toast("Menyiapkan data…");
+    const data = await fetchAll(["messages", "votes", "users"]);
+    saveJson(data, "memorize-data-" + new Date().toISOString().slice(0, 10) + ".json");
+    toast("✅ Data terunduh");
+  }
+
+  async function downloadPhotos() {
+    toast("Menyiapkan foto… (bisa lama)");
+    const data = await fetchAll(["photos"]);
+    saveJson(data, "memorize-photos-" + new Date().toISOString().slice(0, 10) + ".json");
+    toast("✅ Foto terunduh");
+  }
+
+  async function deleteCollection(name) {
+    const snap = await db.collection(name).get();
+    const docs = snap.docs;
+    let i = 0;
+    while (i < docs.length) {
+      const batch = db.batch();
+      docs.slice(i, i + 400).forEach(d => batch.delete(d.ref));
+      await batch.commit();
+      i += 400;
+    }
+    return docs.length;
+  }
+
+  async function clearCol(name) {
+    if (!confirm("Yakin hapus semua data di koleksi '" + name + "'? Tidak bisa dibatalkan.")) return;
+    toast("Menghapus " + name + "…");
+    try {
+      const n = await deleteCollection(name);
+      toast("✅ " + n + " data terhapus");
+      refresh();
+    } catch (e) {
+      console.error(e);
+      toast("Gagal menghapus");
+    }
+  }
+
+  async function clearAll() {
+    if (!confirm("HAPUS SEMUA DATA? (pesan, vote, foto, dan kode). Tidak bisa dibatalkan.")) return;
+    toast("Menghapus semua…");
+    try {
+      let total = 0;
+      for (const c of ["messages", "votes", "photos", "users"]) {
+        total += await deleteCollection(c);
+      }
+      toast("✅ Semua terhapus (" + total + " data)");
+      refresh();
+    } catch (e) {
+      console.error(e);
+      toast("Gagal menghapus");
+    }
+  }
+
+  // init
+  init();
+  if (localStorage.getItem("admin_auth") === "1") {
+    showPanel();
+  } else {
+    document.getElementById("loginCard").classList.remove("hidden");
+  }
+  </script>
+</body>
+</html>

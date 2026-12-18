@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sebuah foto dan pesan sebelum berpisah 💛</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Caveat:wght@500;600;700&family=Anton&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg1: #ff5d5d;
+    --bg2: #ff8c42;
+    --bg3: #ffc53d;
+    --accent: #e63946;
+    --accent2: #ff8c42;
+    --ink: #2b1b1b;
+    --muted: #7a5555;
+    --card: rgba(255,255,255,0.92);
+    --radius: 20px;
+    --shadow: 0 10px 40px rgba(120, 40, 40, 0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Poppins", sans-serif;
+    color: var(--ink);
+    background: linear-gradient(135deg, var(--bg1), var(--bg2) 50%, var(--bg3));
+    min-height: 100vh;
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hidden { display: none !important; }
+
+  /* ---------- SPLASH ---------- */
+  #splash {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .splash-card {
+    max-width: 560px;
+    background: var(--card);
+    backdrop-filter: blur(10px);
+    border-radius: 28px;
+    padding: 40px 30px;
+    box-shadow: var(--shadow);
+    animation: floatIn 1s ease;
+  }
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .splash-card .emoji-big { font-size: 56px; }
+  .splash-card h1 {
+    font-family: "Caveat", cursive;
+    font-size: 40px;
+    margin: 12px 0 6px;
+    color: var(--accent);
+  }
+  .splash-card .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+  .splash-card p {
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 14px 28px;
+    font-size: 15px;
+    transition: transform .15s ease, box-shadow .15s ease, background .2s ease;
+  }
+  .btn:active { transform: scale(.96); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #ff6b6b);
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(230, 57, 70, .4);
+  }
+  .btn-primary:hover { box-shadow: 0 12px 28px rgba(230, 57, 70, .55); }
+  .btn-red {
+    background: #d90429;
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(217, 4, 41, .45);
+  }
+  .btn-red:hover { background: #b50321; box-shadow: 0 12px 28px rgba(217, 4, 41, .55); }
+  .btn-soft {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 4px 14px rgba(0,0,0,.08);
+  }
+  .btn-block { width: 100%; }
+
+  /* ---------- APP ---------- */
+  #app { max-width: 720px; margin: 0 auto; padding: 20px 18px 60px; }
+
+  header.app-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 6px 18px;
+  }
+  .back-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: var(--card);
+    box-shadow: 0 3px 10px rgba(0,0,0,.08);
+    font-size: 18px; cursor: pointer;
+    flex-shrink: 0;
+  }
+  .app-header h2 {
+    font-family: "Anton", sans-serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: #fff;
+    line-height: 1;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 6px rgba(0,0,0,.25);
+  }
+  .app-header .small { display: block; font-family: "Poppins"; font-size: 12px; color: rgba(255,255,255,.85); font-weight: 400; }
+
+  .page { animation: floatIn .4s ease; }
+
+  .card {
+    background: var(--card);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card h3 { font-size: 17px; margin-bottom: 6px; }
+  .card .desc { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+  /* menu grid */
+  .menu-grid { display: grid; gap: 14px; margin-top: 8px; }
+  .menu-item {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--card);
+    border: none; cursor: pointer;
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    text-align: left;
+    font-family: inherit;
+    transition: transform .15s ease;
+    width: 100%;
+  }
+  .menu-item:active { transform: scale(.98); }
+  .menu-item .ico {
+    width: 50px; height: 50px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0;
+  }
+  .menu-item .t { font-weight: 600; font-size: 15px; }
+  .menu-item .d { font-size: 12.5px; color: var(--muted); }
+
+  /* options / radios */
+  .option-list { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+  .option {
+    display: flex; align-items: center; gap: 12px;
+    background: #fff;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border .15s ease, background .15s ease;
+  }
+  .option:hover { background: #fff7fb; }
+  .option input { accent-color: var(--accent); width: 20px; height: 20px; cursor: pointer; }
+  .option.selected { border-color: var(--accent); background: #fff0f6; }
+  .option .emo { font-size: 26px; }
+  .option .tt { font-weight: 600; font-size: 15px; }
+  .option .dd { font-size: 12px; color: var(--muted); }
+
+  input[type="text"], textarea, select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 15px;
+    border: 2px solid #eee0ea;
+    border-radius: 14px;
+    padding: 13px 15px;
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+    transition: border .15s ease;
+  }
+  input[type="text"]:focus, textarea:focus, select:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 110px; }
+  label.field { display: block; font-size: 13px; font-weight: 600; margin: 16px 0 7px; color: #6b556b; }
+
+  /* album */
+  .album-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .album-item {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: zoom-in;
+    background: #eee;
+  }
+  .album-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .album-item .cap {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,.55));
+    color: #fff; font-size: 11px; padding: 20px 10px 8px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .album-empty { text-align: center; color: var(--muted); padding: 30px 10px; font-size: 14px; }
+  .album-empty .em { font-size: 44px; display: block; margin-bottom: 8px; }
+
+  /* upload dropzone */
+  .dropzone {
+    border: 2px dashed #e3b8d0;
+    border-radius: 16px;
+    padding: 22px;
+    text-align: center;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background .15s ease, border .15s ease;
+    margin-top: 8px;
+  }
+  .dropzone:hover, .dropzone.drag { background: #fff0f6; border-color: var(--accent); }
+  .dropzone .em { font-size: 30px; display: block; margin-bottom: 6px; }
+
+  /* code box */
+  .code-box {
+    background: linear-gradient(135deg, #fff0f6, #fff7e6);
+    border: 2px dashed var(--accent);
+    border-radius: 18px;
+    text-align: center;
+    padding: 24px 16px;
+    margin-top: 10px;
+  }
+  .code-box .lbl { font-size: 13px; color: var(--muted); }
+  .code-box .code {
+    font-family: "Poppins", monospace;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: var(--accent);
+    margin: 8px 0;
+  }
+
+  .message-bubble {
+    background: #fff;
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-top: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.06);
+  }
+  .message-bubble .from { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .message-bubble .text { font-size: 15px; line-height: 1.65; }
+
+  /* vote results */
+  .vote-row { margin-top: 14px; }
+  .vote-row .bar-label { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 4px; }
+  .vote-row .bar {
+    height: 14px; background: #f3e3ee; border-radius: 999px; overflow: hidden;
+  }
+  .vote-row .bar > div {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width .6s ease;
+  }
+
+  /* lightbox */
+  #lightbox {
+    position: fixed; inset: 0;
+    background: rgba(20,10,20,.88);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100;
+    padding: 20px;
+    cursor: zoom-out;
+  }
+  #lightbox img {
+    max-width: 100%; max-height: 92vh;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    cursor: zoom-in;
+    transition: transform .2s ease;
+  }
+  #lightbox img.zoomed { transform: scale(1.8); cursor: zoom-out; }
+  #lightbox .close-hint {
+    position: absolute; top: 18px; right: 22px;
+    color: #fff; font-size: 13px; opacity: .8;
+  }
+
+  /* toast */
+  #toast {
+    position: fixed; left: 50%; bottom: 26px;
+    transform: translateX(-50%) translateY(80px);
+    background: #2b1e2b; color: #fff;
+    padding: 13px 22px; border-radius: 999px;
+    font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    z-index: 200; transition: transform .3s ease;
+    max-width: 90vw; text-align: center;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+
+  .spinner {
+    width: 22px; height: 22px;
+    border: 3px solid rgba(255,255,255,.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    display: inline-block; vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .divider { text-align: center; color: var(--muted); font-size: 13px; margin: 14px 0; }
+  .divider span { background: var(--card); padding: 4px 14px; border-radius: 999px; }
+
+  footer.foot { text-align: center; color: rgba(255,255,255,.8); font-size: 12px; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+  <!-- ===================== SPLASH ===================== -->
+  <div id="splash">
+    <div class="splash-card">
+      <div class="emoji-big">💌</div>
+      <h1>FOR U ALL</h1>
+      <div class="sub">— sebelum kita mulai —</div>
+      <p>
+        Gae awamu kabeh sakdurunge awakdewe bali omah masing masing, opo meh rabi. Di akhir semester ini, aku cuma ingin kita
+        semua bisa <b>dekat lagi</b>, melupakan semua masalah di masa lalu, dan menutup
+        tahun ini dengan senyum &amp; bahagia.
+      </p>
+      <p>
+        Karena setelah ini, kita nggak akan bisa ketemu sesering dulu lagi.
+        Jadi… yuk, kita bikin <b>kenangan terakhir yang manis</b> bareng-bareng. 🥹💛
+      </p>
+      <button class="btn btn-red btn-block" onclick="enterApp()">get in cak</button>
+    </div>
+  </div>
+
+  <!-- ===================== APP ===================== -->
+  <div id="app" class="hidden">
+    <header class="app-header">
+      <button class="back-btn" id="backBtn" onclick="goBack()" style="visibility:hidden;">&larr;</button>
+      <h2>memorize <span class="small" id="pageTitle">Menu Utama</span></h2>
+    </header>
+
+    <!-- HOME -->
+    <section id="page-home" class="page">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:46px;">🏫</div>
+        <h3 style="margin-top:6px;">Halo, IL-4A! 💛</h3>
+        <p class="desc">Pilih salah satu menu di bawah ini untuk memulai kenangan terakhir kita.</p>
+      </div>
+      <div class="menu-grid">
+        <button class="menu-item" onclick="showPage('page-vacation')">
+          <div class="ico" style="background:#ffe8d6;">🏖️</div>
+          <div><div class="t">Rencana Liburan</div><div class="d">Pilih destinasi liburan bareng</div></div>
+        </button>
+        <button class="menu-item" onclick="showPage('page-album')">
+          <div class="ico" style="background:#e0f3ff;">📸</div>
+          <div><div class="t">Album Kelas</div><div class="d">Lihat &amp; tambah foto kenangan</div></div>
+        </button>
+        <button class="menu-item" onclick="showPage('page-messages')">
+          <div class="ico" style="background:#ffe9f2;">💌</div>
+          <div><div class="t">Pesan Anonim</div><div class="d">Kirim atau baca pesan rahasia</div></div>
+        </button>
+        <button class="menu-item" onclick="showPage('page-closing')">
+          <div class="ico" style="background:#eafbe9;">🌅</div>
+          <div><div class="t">Pesan Penutup</div><div class="d">Kata terakhir untuk kalian</div></div>
+        </button>
+      </div>
+      <footer class="foot">dibuat dengan 💛 untuk 1 kelas</footer>
+    </section>
+
+    <!-- VACATION -->
+    <section id="page-vacation" class="page hidden">
+      <div class="card">
+        <h3>🏖️ Rencana Liburan</h3>
+        <p class="desc">Menurut kamu, liburan akhir semester kita sebaiknya ke mana?</p>
+      </div>
+      <div class="card">
+        <div class="option-list" id="vacationOptions">
+          <label class="option">
+            <input type="radio" name="vacation" value="Nginep Villa Nyewo LC-5" onchange="onVotePick(this)" />
+            <span class="emo">🏡</span>
+            <span><span class="tt">Nginep di Villa</span><br><span class="dd">nyanyi sakpuase nyewo LC 5, renang, game, wenak pokok e</span></span>
+          </label>
+          <label class="option">
+            <input type="radio" name="vacation" value="Berkemah di Pantai" onchange="onVotePick(this)" />
+            <span class="emo">🌊</span>
+            <span><span class="tt">Berkemah di Pantai</span><br><span class="dd">api uggun, meskipun keno banyu sitikk</span></span>
+          </label>
+          <label class="option">
+            <input type="radio" name="vacation" value="Kemah at mountain with deeptalk" onchange="onVotePick(this)" />
+            <span class="emo">⛰️</span>
+            <span><span class="tt">Berkemah di Gunung</span><br><span class="dd">kemah in mountain, and deeptalk begitulah</span></span>
+          </label>
+          <label class="option">
+            <input type="radio" name="vacation" value="custom" onchange="onVotePick(this)" />
+            <span class="emo">✨</span>
+            <span><span class="tt">Pilihan Lain…</span><br><span class="dd">Punya ide sendiri? Ketik di bawah</span></span>
+          </label>
+        </div>
+        <input type="text" id="customVote" placeholder="Tulis idemu sendiri di sini…" style="margin-top:12px; display:none;" />
+        <button class="btn btn-primary btn-block" style="margin-top:16px;" onclick="submitVote()">Kirim Pilihan 🗳️</button>
+      </div>
+      <div class="card">
+        <h3>Hasil Sementara</h3>
+        <div id="voteResults"><p class="desc">Belum ada hasil. Jadilah yang pertama memilih! 😉</p></div>
+      </div>
+    </section>
+
+    <!-- ALBUM -->
+    <section id="page-album" class="page hidden">
+      <div class="card">
+        <h3>📸 Album Kelas</h3>
+        <p class="desc">Geser untuk melihat semua foto. Ketuk foto untuk melihat penuh / zoom.</p>
+      </div>
+      <div class="card">
+        <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+          <span class="em">📤</span>
+          <b>Tambahkan Foto</b>
+          <div class="desc">Ketuk untuk pilih foto (maks. 10MB)</div>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" style="display:none;" />
+      </div>
+      <div class="album-grid" id="albumGrid"></div>
+    </section>
+
+    <!-- MESSAGES MENU -->
+    <section id="page-messages" class="page hidden">
+      <div class="card">
+        <h3>💌 Pesan Anonim</h3>
+        <p class="desc">Kirim pesan rahasia ke teman sekelasmu, atau baca pesan yang dikirim untukmu. Semuanya anonim. 🤫</p>
+      </div>
+      <div class="menu-grid">
+        <button class="menu-item" onclick="showPage('page-give')">
+          <div class="ico" style="background:#ffe9f2;">✍️</div>
+          <div><div class="t">Beri Pesan</div><div class="d">Kirim pesan anonim ke teman</div></div>
+        </button>
+        <button class="menu-item" onclick="showPage('page-view')">
+          <div class="ico" style="background:#e0f3ff;">🔐</div>
+          <div><div class="t">Lihat Pesan</div><div class="d">Buka pesan dengan kode khusus</div></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- GIVE MESSAGE -->
+    <section id="page-give" class="page hidden">
+      <div class="card">
+        <h3>✍️ Beri Pesan Anonim</h3>
+        <p class="desc">Pesanmu rahasia — penerima tidak akan tahu siapa kamu.</p>
+        <label class="field">Untuk siapa pesan ini?</label>
+        <select id="giveName"></select>
+        <label class="field">Tulis pesanmu 💌</label>
+        <textarea id="giveMessage" placeholder="Tulis sesuatu yang manis, lucu, atau tulus…"></textarea>
+        <button class="btn btn-primary btn-block" style="margin-top:16px;" onclick="submitMessage()">Kirim Pesan 💌</button>
+        <p class="desc" style="text-align:center; margin-top:12px;">Pesanmu tersimpan rahasia dan bisa dibuka penerima dengan <b>kode pribadinya</b>.</p>
+      </div>
+    </section>
+
+    <!-- VIEW MESSAGE -->
+    <section id="page-view" class="page hidden">
+      <div class="card">
+        <h3>🔐 Lihat Pesan</h3>
+        <p class="desc">Pilih nama kamu, lalu masukkan <b>kode pribadimu</b> untuk membuka semua pesanmu.</p>
+        <label class="field">Siapa kamu?</label>
+        <select id="viewName"></select>
+        <label class="field">Kode pribadi kamu</label>
+        <input type="text" id="viewCode" placeholder="Masukkan kode rahasiamu" maxlength="12" autocomplete="off" style="text-transform:uppercase; letter-spacing:3px;" />
+        <button class="btn btn-primary btn-block" style="margin-top:16px;" onclick="openMessages()">Buka Pesan 🔓</button>
+      </div>
+
+      <div class="card">
+        <h3>🆕 Belum punya kode?</h3>
+        <p class="desc">Buat kode pribadimu sekarang. Kode ini <b>rahasia</b> — jangan kasih tahu siapa pun. Admin pun <b>tidak bisa melihatnya</b> karena yang disimpan hanya acak (hash).</p>
+        <label class="field">Kode baru (min. 4 karakter)</label>
+        <input type="text" id="newCode" placeholder="Contoh: BINTANG99" maxlength="12" autocomplete="off" style="text-transform:uppercase; letter-spacing:3px;" />
+        <label class="field">Ulangi kode</label>
+        <input type="text" id="newCode2" placeholder="Ketik ulang kode yang sama" maxlength="12" autocomplete="off" style="text-transform:uppercase; letter-spacing:3px;" />
+        <button class="btn btn-soft btn-block" style="margin-top:16px;" onclick="createCode()">Buat Kode Pribadi 🔑</button>
+      </div>
+
+      <div id="viewResult"></div>
+    </section>
+
+    <!-- CLOSING -->
+    <section id="page-closing" class="page hidden">
+      <div class="card" style="text-align:center; padding:34px 24px;">
+        <div style="font-size:48px;">🌅</div>
+        <h3 style="font-family:'Caveat',cursive; font-size:30px; margin-top:8px; color:var(--accent);">A Little Note Before We Go</h3>
+      </div>
+      <div class="card" id="closingText"></div>
+      <div class="card">
+        <img src="photos/foto6.jpg" alt="foto" style="width:100%; border-radius:14px; margin-bottom:12px; cursor:zoom-in;" onclick="openLightbox('photos/foto6.jpg')" />
+        <img src="photos/foto7.jpg" alt="foto" style="width:100%; border-radius:14px; cursor:zoom-in;" onclick="openLightbox('photos/foto7.jpg')" />
+      </div>
+      <button class="btn btn-primary btn-block" onclick="showPage('page-home')">Kembali ke Menu</button>
+    </section>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="hidden" onclick="closeLightbox(event)">
+    <span class="close-hint">ketuk sekali lagi untuk menutup &nbsp;✕</span>
+    <img id="lightboxImg" src="" alt="foto" />
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast"></div>
+
+  <!-- ===================== FIREBASE ===================== -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <script>
+  /* =========================================================
+     KONFIGURASI FIREBASE — GANTI DENGAN DATA KAMU (lihat README.md)
+     ========================================================= */
+  const firebaseConfig = {
+    apiKey: "AIzaSyDyqfseC0aview6yrdtvaB9d5wDW9dI0wI",
+    authDomain: "sebelum-graduate.firebaseapp.com",
+    projectId: "sebelum-graduate",
+    storageBucket: "sebelum-graduate.firebasestorage.app",
+    messagingSenderId: "945861684057",
+    appId: "1:945861684057:web:871d3fd712f2e380e43a48",
+    measurementId: "G-7Z0P6S361X"
+  };
+
+  /* =========================================================
+     DATA
+     ========================================================= */
+  // Daftar 20 nama teman sekelas
+  const NAMES = ["Aan","Adil","Adit","Nafala","Andhika","Annas","Aurel","Danilo",
+                 "Ferdi","Intan","Kaysa","Malven","Alfan","Alfa","Ryan","Kyanu",
+                 "Natasya","Nabhan","Sandra","Yusuf","Faiz"];
+
+  // Foto-foto bawaan (dikirim oleh admin) — selalu tampil di album
+  const SEED_PHOTOS = [
+    { url: "photos/foto1.jpg", name: "FOTO BENGKEL" },
+    { url: "photos/foto2.jpg", name: "o lhah iseh ono eric" },
+    { url: "photos/foto3.jpg", name: "YAAMPOONN IMOETT" },
+    { url: "photos/foto4.jpg", name: "tentang awamu (1997)" },
+    { url: "photos/foto5.jpg", name: "waktu itu guling guling" }
+  ];
+
+  const CLOSING_TEXT = [
+    "Hey everyone 💛",
+    "Thanks for everything — the laughs, the chaos, and every little moment. You made this class feel like home.",
+    "We won't meet as often after this, so if I ever hurt you, I'm sorry. Forgive me, okay? 🥹",
+    "Take care out there. I'll miss you all. 💙"
+  ];
+
+  /* =========================================================
+     FIREBASE INIT
+     ========================================================= */
+  let db = null, firebaseReady = false;
+
+  function initFirebase() {
+    try {
+      if (firebaseConfig.apiKey.includes("PASTE_")) {
+        console.warn("Firebase belum dikonfigurasi.");
+        return false;
+      }
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+      firebaseReady = true;
+      return true;
+    } catch (e) {
+      console.error("Firebase init error:", e);
+      return false;
+    }
+  }
+
+  function requireDb() {
+    if (firebaseReady) return true;
+    showToast("⚠️ Database belum dikonfigurasi. Ikuti panduan di README.md");
+    return false;
+  }
+
+  /* =========================================================
+     NAVIGATION
+     ========================================================= */
+  const TITLES = {
+    "page-home": "Menu Utama",
+    "page-vacation": "Rencana Liburan",
+    "page-album": "Album Kelas",
+    "page-messages": "Pesan Anonim",
+    "page-give": "Beri Pesan",
+    "page-view": "Lihat Pesan",
+    "page-closing": "Pesan Penutup"
+  };
+
+  function showPage(id) {
+    document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+    document.getElementById("pageTitle").textContent = TITLES[id] || "";
+    document.getElementById("backBtn").style.visibility = (id === "page-home") ? "hidden" : "visible";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (id === "page-album") loadPhotos();
+    if (id === "page-vacation") loadVotes();
+    if (id === "page-closing") renderClosing();
+  }
+
+  function goBack() {
+    const cur = document.querySelector(".page:not(.hidden)").id;
+    if (cur === "page-give" || cur === "page-view") showPage("page-messages");
+    else showPage("page-home");
+  }
+
+  function enterApp() {
+    document.getElementById("splash").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+    showPage("page-home");
+  }
+
+  /* =========================================================
+     TOAST
+     ========================================================= */
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+  }
+
+  /* =========================================================
+     POPULATE NAME SELECTS
+     ========================================================= */
+  function populateSelect(el, includeEmpty) {
+    el.innerHTML = "";
+    if (includeEmpty) {
+      const o = document.createElement("option");
+      o.value = ""; o.textContent = "— pilih nama —"; o.disabled = true; o.selected = true;
+      el.appendChild(o);
+    }
+    NAMES.forEach(n => {
+      const o = document.createElement("option");
+      o.value = n; o.textContent = n;
+      el.appendChild(o);
+    });
+  }
+
+  /* =========================================================
+     VACATION
+     ========================================================= */
+  function onVotePick(radio) {
+    document.querySelectorAll("#vacationOptions .option").forEach(o => o.classList.remove("selected"));
+    radio.closest(".option").classList.add("selected");
+    document.getElementById("customVote").style.display = (radio.value === "custom") ? "block" : "none";
+  }
+
+  async function submitVote() {
+    const picked = document.querySelector('input[name="vacation"]:checked');
+    if (!picked) { showToast("Pilih salah satu dulu ya 😊"); return; }
+    let choice = picked.value;
+    if (choice === "custom") {
+      choice = document.getElementById("customVote").value.trim();
+      if (!choice) { showToast("Tulis idemu dulu ya 😊"); return; }
+    }
+    if (!requireDb()) return;
+    try {
+      await db.collection("votes").add({
+        choice: choice,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      showToast("Terima kasih! Pilihanmu tersimpan ✅");
+      loadVotes();
+    } catch (e) {
+      console.error(e);
+      showToast("Gagal menyimpan. Coba lagi ya 🙏");
+    }
+  }
+
+  async function loadVotes() {
+    if (!firebaseReady) return;
+    const el = document.getElementById("voteResults");
+    try {
+      const snap = await db.collection("votes").get();
+      const counts = {};
+      let total = 0;
+      snap.forEach(d => {
+        const c = d.data().choice;
+        counts[c] = (counts[c] || 0) + 1;
+        total++;
+      });
+      if (total === 0) {
+        el.innerHTML = '<p class="desc">Belum ada hasil. Jadilah yang pertama memilih! 😉</p>';
+        return;
+      }
+      let html = "";
+      const keys = Object.keys(counts).sort((a,b) => counts[b] - counts[a]);
+      keys.forEach(k => {
+        const pct = Math.round((counts[k] / total) * 100);
+        html += `<div class="vote-row">
+          <div class="bar-label"><span>${escapeHtml(k)}</span><span>${counts[k]} suara · ${pct}%</span></div>
+          <div class="bar"><div style="width:${pct}%"></div></div>
+        </div>`;
+      });
+      el.innerHTML = html;
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  /* =========================================================
+     ALBUM
+     ========================================================= */
+  function photoItem(url, name) {
+    const item = document.createElement("div");
+    item.className = "album-item";
+    item.innerHTML = `<img src="${url}" alt="${escapeHtml(name || 'foto')}" loading="lazy"><div class="cap">${escapeHtml(name || '')}</div>`;
+    item.onclick = () => openLightbox(url);
+    return item;
+  }
+
+  async function loadPhotos() {
+    const grid = document.getElementById("albumGrid");
+    grid.innerHTML = "";
+
+    // Foto bawaan selalu tampil lebih dulu
+    SEED_PHOTOS.forEach(p => grid.appendChild(photoItem(p.url, p.name)));
+
+    if (!firebaseReady) return;
+
+    try {
+      const snap = await db.collection("photos").orderBy("createdAt", "desc").get();
+      snap.forEach(d => {
+        const p = d.data();
+        grid.appendChild(photoItem(p.data, p.name));
+      });
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  function openLightbox(url) {
+    document.getElementById("lightboxImg").src = url;
+    document.getElementById("lightboxImg").classList.remove("zoomed");
+    document.getElementById("lightbox").classList.remove("hidden");
+  }
+  function closeLightbox(e) {
+    const img = document.getElementById("lightboxImg");
+    if (e.target === img) {
+      img.classList.toggle("zoomed"); // klik gambar = zoom toggle
+      return;
+    }
+    img.classList.remove("zoomed");
+    document.getElementById("lightbox").classList.add("hidden");
+  }
+
+  async function handleFile(file) {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) { showToast("Pilih file gambar ya 📷"); return; }
+    if (file.size > 10 * 1024 * 1024) { showToast("⚠️ Ukuran foto maksimal 10MB"); return; }
+    if (!requireDb()) return;
+
+    showToast("Memproses foto… ⏳");
+    try {
+      const dataUrl = await compressImage(file, 1280);
+      await db.collection("photos").add({
+        data: dataUrl,
+        name: file.name,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      showToast("Foto berhasil ditambahkan! 🎉");
+      loadPhotos();
+    } catch (e) {
+      console.error(e);
+      showToast("Upload gagal. Coba lagi ya 🙏");
+    }
+  }
+
+  // Kompres foto jadi data URL (base64) agar bisa disimpan langsung di Firestore.
+  // Ini menggantikan Firebase Storage yang sekarang wajib pakai Blaze (billing).
+  function compressImage(file, maxDim) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const blobUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(blobUrl);
+        let dim = maxDim;
+        let q = 0.85;
+        const tryOnce = () => {
+          const scale = Math.min(1, dim / Math.max(img.width, img.height));
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          const result = canvas.toDataURL("image/jpeg", q);
+          if (result.length < 900000) { resolve(result); return; }
+          if (q > 0.4) { q -= 0.1; tryOnce(); }
+          else if (dim > 800) { dim -= 200; q = 0.7; tryOnce(); }
+          else { resolve(result); }
+        };
+        tryOnce();
+      };
+      img.onerror = () => { URL.revokeObjectURL(blobUrl); reject(new Error("Gagal membaca gambar")); };
+      img.src = blobUrl;
+    });
+  }
+
+  /* =========================================================
+     MESSAGES
+     ========================================================= */
+  async function submitMessage() {
+    const to = document.getElementById("giveName").value;
+    const text = document.getElementById("giveMessage").value.trim();
+    if (!to) { showToast("Pilih dulu untuk siapa pesannya 😊"); return; }
+    if (!text) { showToast("Pesannya jangan kosong dong 😊"); return; }
+    if (!requireDb()) return;
+
+    try {
+      await db.collection("messages").add({
+        to: to,
+        text: text,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      document.getElementById("giveMessage").value = "";
+      showToast("Pesan terkirim! 💌");
+    } catch (e) {
+      console.error(e);
+      showToast("Gagal mengirim pesan. Coba lagi ya 🙏");
+    }
+  }
+
+  // Hash kode (SHA-256) supaya kode asli TIDAK tersimpan di database.
+  // Admin pun tidak bisa membaca kode teman — yang tersimpan hanya hash-nya.
+  async function sha256(text) {
+    if (window.crypto && window.crypto.subtle) {
+      const data = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    // Fallback sederhana (hanya untuk preview lewat file://). Di Netlify (HTTPS) tetap pakai SHA-256 asli.
+    let h = 5381;
+    for (let i = 0; i < text.length; i++) { h = ((h << 5) + h + text.charCodeAt(i)) >>> 0; }
+    return "fallback_" + h.toString(16);
+  }
+
+  async function createCode() {
+    const name = document.getElementById("viewName").value;
+    const c1 = document.getElementById("newCode").value.trim().toUpperCase();
+    const c2 = document.getElementById("newCode2").value.trim().toUpperCase();
+    if (!name) { showToast("Pilih nama kamu dulu ya 😊"); return; }
+    if (c1.length < 4) { showToast("Kode minimal 4 karakter ya 🔑"); return; }
+    if (c1 !== c2) { showToast("Kode tidak sama. Ulangi lagi ya 🙏"); return; }
+    if (!requireDb()) return;
+
+    try {
+      const existing = await db.collection("users").doc(name).get();
+      if (existing.exists) {
+        showToast("Nama ini sudah punya kode. Kalau lupa, hubungi admin 😅");
+        return;
+      }
+      const hash = await sha256(name + "::" + c1);
+      await db.collection("users").doc(name).set({
+        codeHash: hash,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      document.getElementById("newCode").value = "";
+      document.getElementById("newCode2").value = "";
+      showToast("Kode berhasil dibuat! Ingat baik-baik ya 🔐");
+      document.getElementById("viewCode").value = c1;
+      openMessages();
+    } catch (e) {
+      console.error(e);
+      showToast("Gagal membuat kode. Coba lagi ya 🙏");
+    }
+  }
+
+  async function openMessages() {
+    const name = document.getElementById("viewName").value;
+    const code = document.getElementById("viewCode").value.trim().toUpperCase();
+    const result = document.getElementById("viewResult");
+    if (!name) { showToast("Pilih nama kamu dulu 😊"); return; }
+    if (!code) { showToast("Masukkan kode pribadimu dulu 🔑"); return; }
+    if (!requireDb()) return;
+
+    try {
+      const doc = await db.collection("users").doc(name).get();
+      if (!doc.exists) {
+        result.innerHTML = '<div class="card"><p class="desc" style="text-align:center;">🆕 Kamu belum punya kode. Buat kode pribadimu di bawah dulu ya.</p></div>';
+        return;
+      }
+      const hash = await sha256(name + "::" + code);
+      if (doc.data().codeHash !== hash) {
+        result.innerHTML = '<div class="card"><p class="desc" style="text-align:center;">😕 Kode kamu salah. Coba ingat-ingat lagi ya.</p></div>';
+        return;
+      }
+
+      const snap = await db.collection("messages").where("to", "==", name).get();
+      if (snap.empty) {
+        result.innerHTML = '<div class="card"><p class="desc" style="text-align:center;">💭 Belum ada pesan untukmu. Coba cek lagi nanti ya.</p></div>';
+        return;
+      }
+
+      // urutkan berdasarkan waktu (terlama → terbaru)
+      const docs = snap.docs.map(d => d.data());
+      docs.sort((a, b) => {
+        const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+        const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+        return ta - tb;
+      });
+
+      let html = '<p class="desc" style="margin-bottom:8px;">Kamu punya <b>' + docs.length + '</b> pesan 💌</p>';
+      docs.forEach(m => {
+        html += `<div class="message-bubble">
+          <div class="from">💌 Pesan anonim untuk kamu:</div>
+          <div class="text">${escapeHtml(m.text)}</div>
+        </div>`;
+      });
+      result.innerHTML = html;
+      showToast("Pesan terbuka! 💛");
+    } catch (e) {
+      console.error(e);
+      showToast("Gagal membuka pesan. Coba lagi ya 🙏");
+    }
+  }
+
+  /* =========================================================
+     CLOSING
+     ========================================================= */
+  function renderClosing() {
+    const el = document.getElementById("closingText");
+    el.innerHTML = CLOSING_TEXT.map(p => `<p style="font-size:14.5px; line-height:1.8; margin-bottom:14px; color:${p.startsWith('—') ? 'var(--muted)' : 'var(--ink)'};">${escapeHtml(p)}</p>`).join("");
+  }
+
+  /* =========================================================
+     UTIL
+     ========================================================= */
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  /* =========================================================
+     INIT
+     ========================================================= */
+  document.addEventListener("DOMContentLoaded", () => {
+    initFirebase();
+    populateSelect(document.getElementById("giveName"), true);
+    populateSelect(document.getElementById("viewName"), true);
+
+    const fileInput = document.getElementById("fileInput");
+    fileInput.addEventListener("change", (e) => {
+      handleFile(e.target.files[0]);
+      e.target.value = "";
+    });
+
+    const dz = document.getElementById("dropzone");
+    ["dragover", "dragenter"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("drag"); }));
+    ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("drag"); }));
+    dz.addEventListener("drop", e => handleFile(e.dataTransfer.files[0]));
+
+    ["viewCode", "newCode", "newCode2"].forEach(id => {
+      document.getElementById(id).addEventListener("input", (e) => {
+        e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      });
+    });
+  });
+  </script>
+</body>
+</html>
